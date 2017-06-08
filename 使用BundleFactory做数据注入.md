@@ -12,10 +12,9 @@ Bundle bundle = factory.getBundle();
 
 ```java
 factory.put(key, value)
+// 或者
+factory.put(key, value, converter)
 ```
-
-
-
 
 
 
