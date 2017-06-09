@@ -2,7 +2,7 @@
 
 Parceler是一款用于方便的将任意类型数据方便的使用Bundle进行存取的超轻量级框架。
 
-- 支持手动将任意类型数据直接放入bundle中。再也不用对于不支持的类型。需要手动序列化传递了。
+- 支持将任意类型的数据直接手动放入bundle中，告别手动序列化传递那些不支持序列化的类型
 参考[使用BundleFactory做数据注入](https://github.com/yjfnypeu/Parceler/wiki/%E4%BD%BF%E7%94%A8BundleFactory%E5%81%9A%E6%95%B0%E6%8D%AE%E6%B3%A8%E5%85%A5)
 
 - 支持使用注解。自动将一系列的数据自动使用bundle进行存取。
