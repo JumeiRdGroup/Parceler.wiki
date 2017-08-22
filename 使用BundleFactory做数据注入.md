@@ -40,7 +40,7 @@ factory.get(key, type, converter);
 
 	当使用put方法将数据存入bundle中时。当需要放入bundle中的值value的类型不被bundle所支持时，触发转换器converter进行数据转换，转换为指定的可被bundle所支持的数据类型并放入bundle中。
 
-### **转换器接口说明**
+### **使用说明**
 
 ```java
 public class BundleFactory {
