@@ -26,7 +26,7 @@ factory.get(key, type);
 factory.get(key, type, converter);
 ```
 
-当不使用带转换器的参数的时候。表示将使用默认设置的转换器。通过*Parceler.setDefaultConverter(converter)*指定。
+当不使用带转换器的参数的时候。表示将使用默认设置的转换器。通过 *Parceler.setDefaultConverter(converter)* 指定。
 
 当未指定时。默认为null。即不使用转换器。
 
