@@ -14,7 +14,7 @@ Bundle bundle = factory.getBundle();
 
 ```java
 factory.put(key, value)
-// 或者
+// 或者指定转换器
 factory.put(key, value, converter)
 ```
 
@@ -22,11 +22,25 @@ factory.put(key, value, converter)
 
 ```
 factory.get(key, type);
-// 或者
+// 或者指定转换器
 factory.get(key, type, converter);
 ```
 
-- 方法说明
+当不使用带转换器的参数的时候。表示将使用默认设置的转换器。通过*Parceler.setDefaultConverter(converter)*指定。
+
+当未指定时。默认为null。即不使用转换器。
+
+指定转换器的意义在于：
+
+1. **get(key, type, converter):**
+	
+	当使用get方法从bundle中取数据时。当从bundle中通过指定key取出值的类型，与指定的type类型不一致时。触发转换器converter进行数据转换。转换为指定的type类型并赋值。
+
+2. **put(key, value, converter)**
+
+	当使用put方法将数据存入bundle中时。当需要放入bundle中的值value的类型不被bundle所支持时，触发转换器converter进行数据转换，转换为指定的可被bundle所支持的数据类型并放入bundle中。
+
+### **转换器接口说明**
 
 ```java
 public class BundleFactory {
