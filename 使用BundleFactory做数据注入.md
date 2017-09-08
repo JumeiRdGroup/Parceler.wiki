@@ -49,45 +49,31 @@ factory.get(key, type);
 ### **使用说明**
 
 ```java
-public class BundleFactory {
-	...
-	// 默认使用的数据转换器，通过Parceler.setDefaultConverter()设置。
-	static Class<? extends BundleConverter> DEFAULT_CONVERTER = null;
-	
-       /**
-	* @see put(key, value, DEFAULT_CONVERTER)
-	*/
-	public BundleFactory put(String key, Object value)
-	
-       /**
-	* 将数据value使用key放入bundle:
-	* 1. 当value为bundle直接支持的数据类型。则直接调用bundle.putXXX(key, value)。
-	* 2. 当value为非bundle直接支持的数据类型：
-	* 		先使用converter转换value为bundle所支持的数据类型. 
-	* 		再将转换之后的value放入bundle。
-	* 	 
-	* @param key 
-	* 			将数据放入bundle中所使用的key.
-	* @param value 
-	* 			欲放入bundle中的数据
-	* @param converter 
-	* 			使用的数据转换器。该转换器应该提供一个默认的空参数的构造函数
-	*/
-	public BundleFactory put(String key, Object value, Class<? extends BundleConverter> converter)
-	
-       /**
-	* @see get(key, type, DEFAULT_CONVERTER)
-	*/
-	public <T> T get(String key, Type type)
-	
-       /**
-	* 将bundle中对应key值的数据value取出。转换为指定的type类型数据并返回
-	* 1. 当对应key的数据value与指定类型type能对应上时，直接返回
-	* 2. 当对应key的数据value与指定类型type不能对应上时:先通过converter转换后。再返回。
-	*/
-	public <T> T get(String key, Type type, Class<? extends BundleConverter> converter)
+// 存入数据
+Bundle source = Parceler.createFactory(new Bundle())
+		// 指定使用FastJson作为转换器
+		.setConverter(FastJsonConverter.class)
+		// 指定是否忽略在存取过程中所出现的异常。忽略即为遇到问题时自动跳过。不会导致crash。推荐使用BuildConfig.DEBUG作为开关
+		.ignoreException(ignore)
+		// 使用put存入任意对象。当value数据类型不能被直接被放入Bundle中时。触发设置的converter进行转换后存入
+		.put(key, value)
+		// 设置强制转换
+		.setForceConvert(true)
+		// 由于设置了强制转换。则此处设置的value。若类型为非基本数据类型时。则将直接触发强制转换。将value通过converter直接先转换后存入
+		.put(key, value)
+		// 获取存入所有数据的Bundle实例
+		.getBundle();
+```
 
-}
+```java
+// 读取数据
+// 取出传递过来的Bundle数据
+Bundle bundle = getBundle();
+// 创建Factory。并配置参数
+BundleFactory factory = Parceler.createFactory(bundle)
+		.ignoreException(BuildConfig.DEBUG);
+// 通过Factory从Bundle中读取数据。
+A a = factory.get(key, A.class);
 ```
 
 
