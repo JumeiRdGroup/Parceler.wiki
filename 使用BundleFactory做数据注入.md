@@ -1,4 +1,4 @@
-Parceler提供BundleFactory类做双向数据注入功能。可通过以下api进行获取：
+Parceler提供BundleFactory类做数据双向存取功能。可通过以下api进行获取：
 
 ```java
 // 此处传入Bundle对象。以供对数据进行注入操作
@@ -8,35 +8,41 @@ BundleFactory factory = Parceler.createFactory(bundle);
 Bundle bundle = factory.getBundle();
 ```
 
+- 指定使用的数据转换器:[数据转换器说明](https://github.com/JumeiRdGroup/Parceler/wiki/%E5%AE%9A%E5%88%B6%E6%95%B0%E6%8D%AE%E8%BD%AC%E6%8D%A2%E5%99%A8)
+
+```java
+// 当设置为null时。则表示将会使用设置的默认转换器。
+factory.setConverter(converter);
+```
+
+- 指定是否强制转换:
+
+```java
+// 指定是否强制要求后续通过
+factory.setForceConvert(isForce)
+```
+
 然后即可进行对应操作。
 
 - 添加任意对象数据到Bundle：
 
 ```java
 factory.put(key, value)
-// 或者指定转换器
-factory.put(key, value, converter)
 ```
 
 - 从Bundle中获取出任意对象数据：
 
 ```
 factory.get(key, type);
-// 或者指定转换器
-factory.get(key, type, converter);
 ```
-
-当不使用带转换器的参数的时候。表示将使用默认设置的转换器。通过 *Parceler.setDefaultConverter(converter)* 指定。
-
-当未指定时。默认为null。即不使用转换器。
 
 指定转换器的意义在于：
 
-1. **get(key, type, converter):**
+1. **get(key, type):**
 	
 	当使用get方法从bundle中取数据时。当从bundle中通过指定key取出值的类型，与指定的type类型不一致时。触发转换器converter进行数据转换。转换为指定的type类型并赋值。
 
-2. **put(key, value, converter)**
+2. **put(key, value)**
 
 	当使用put方法将数据存入bundle中时。当需要放入bundle中的值value的类型不被bundle所支持时，触发转换器converter进行数据转换，转换为指定的可被bundle所支持的数据类型并放入bundle中。
 
