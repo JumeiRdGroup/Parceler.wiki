@@ -36,6 +36,7 @@ public class UserInfo {
 
 ```java
 UserInfo info = getUserInfo();
+// 将bundle中的数据注入到info类中被Arg注解了的字段上去
 Parceler.toEntity(info, bundle);
 ```
 
@@ -55,6 +56,7 @@ Parceler.createFactory(bundle)
 
 ```java
 UserInfo info = getUserInfo();
+// 将info中被Arg注解了的字段值注入到bundle容易中去
 Parceler.toBundle(info, bundle);
 ```
 
@@ -119,3 +121,53 @@ public class UserActivity extends Activity {
 }
 ```
 
+### 使用BundleBuilder避免硬编码key值
+
+正常情况下，对类使用了Arg注解后。进行存储的时候，都会需要代码中写死key值。这种硬编码的做法，也很容易引起各种维护性问题。所以Parceler针对此种情况。提供了BundleBuilder注解。扔以上方的 UserActivity为例。要传递对应数据给UserActivity。基本的做法是像下方这样：
+
+```java
+Bundle bundle = Parceler.createFactory(new Bundle());
+			.put("user", user)
+			.put("address", address)
+			.put("age", age)
+			.getBundle();
+```
+
+如果不想使用key值硬编码。可以在类上添加BundleBuilder注解：
+
+```java
+@BundleBuilder
+public class UserActivity extends Activity {
+	...
+}
+```
+
+请注意： **BundleBuilder可以使用在任意类之上。并不限于Activity**
+
+添加了BundleBuilder后。在编译器将会生成XXXBundleBuilder类提供使用，我们即可使用此类进行Bundle数据存储：
+
+```java
+Bundle bundle = UserActivityBundleBuilder.create(bundle)		.setUser(user)
+		.setAddress(user)
+		.setAge(age)
+		.getBundle();
+```
+
+这样就能避免硬编码问题了。然后对于Activity、Service、BroadcastReceiver使用BundleBuilder时。可选择使用IntentLauncher进行简易的组件启动操作,扔以UserActivity生成类为例：
+
+```java
+// 创建Builder实例
+IBundleBuilder builder = 
+		UserActivityBundleBuilder.create(bundle)
+						.setUser(user)
+						.setAddress(user)
+						.setAge(age);
+						
+// 使用IntentLauncher进行启动
+IntentLauncher.create(builder)
+		// startActivityForResult
+		.setRequestCode(code)
+		// 所有其他的额外数据。包括flat/action/category/data等
+		.setExtra(intent)
+		.start(context);
+```
