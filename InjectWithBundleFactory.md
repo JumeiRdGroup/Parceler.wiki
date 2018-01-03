@@ -1,3 +1,5 @@
+# 使用BundleFactory做数据注入
+
 Parceler提供BundleFactory类做数据双向存取功能。可通过以下api进行获取：
 
 ```java
